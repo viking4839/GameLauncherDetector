@@ -1,0 +1,421 @@
+{
+  "logs": [
+    {
+      "timestamp": "2025-10-09 23:30:45",
+      "fileCount": 0,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-09 23:35:47",
+      "fileCount": 0,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-09 23:40:52",
+      "fileCount": 0,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-09 23:46:00",
+      "fileCount": 0,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-09 23:51:10",
+      "fileCount": 0,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 00:24:50",
+      "fileCount": 0,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 00:29:52",
+      "fileCount": 0,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 08:32:39",
+      "fileCount": 0,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 08:35:18",
+      "fileCount": 0,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 08:40:19",
+      "fileCount": 0,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 08:45:26",
+      "fileCount": 0,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 08:50:32",
+      "fileCount": 0,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 09:07:58",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 09:12:59",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 09:18:05",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 09:23:11",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 09:28:18",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 09:59:31",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 10:00:38",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 10:05:38",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 10:10:45",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 10:15:51",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 10:20:57",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 10:34:41",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 10:39:43",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 10:44:53",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 10:50:00",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 10:55:06",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 11:00:13",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 11:02:51",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 11:03:47",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 11:07:52",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 11:12:54",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 11:18:01",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 11:23:07",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 11:28:10",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 11:33:16",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-10 11:38:23",
+      "fileCount": 2,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-13 12:30:58",
+      "fileCount": 3,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-13 12:36:01",
+      "fileCount": 3,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-13 12:41:07",
+      "fileCount": 3,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-13 12:46:14",
+      "fileCount": 3,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-13 12:51:21",
+      "fileCount": 3,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-13 13:14:54",
+      "fileCount": 3,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-13 13:19:54",
+      "fileCount": 3,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-14 17:57:23",
+      "fileCount": 4,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-15 09:39:01",
+      "fileCount": 5,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-15 09:46:06",
+      "fileCount": 5,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-15 09:51:08",
+      "fileCount": 5,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-15 09:56:14",
+      "fileCount": 5,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-15 10:01:20",
+      "fileCount": 5,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-15 10:22:47",
+      "fileCount": 5,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-15 10:27:48",
+      "fileCount": 5,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-15 10:32:54",
+      "fileCount": 5,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-15 10:38:00",
+      "fileCount": 5,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-15 21:47:22",
+      "fileCount": 5,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-15 22:31:08",
+      "fileCount": 5,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-15 22:48:49",
+      "fileCount": 5,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-15 23:37:30",
+      "fileCount": 5,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-15 23:42:36",
+      "fileCount": 5,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-15 23:47:40",
+      "fileCount": 5,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-15 23:57:53",
+      "fileCount": 5,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-16 00:03:01",
+      "fileCount": 6,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-16 00:08:05",
+      "fileCount": 6,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-16 00:13:10",
+      "fileCount": 6,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-16 00:18:16",
+      "fileCount": 6,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-16 00:23:20",
+      "fileCount": 6,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-16 00:28:27",
+      "fileCount": 6,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-16 08:17:28",
+      "fileCount": 6,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-16 10:33:59",
+      "fileCount": 6,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-16 23:20:56",
+      "fileCount": 6,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-23 10:51:17",
+      "fileCount": 7,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-24 17:08:25",
+      "fileCount": 8,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-24 17:09:46",
+      "fileCount": 8,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-24 17:34:48",
+      "fileCount": 8,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-24 18:00:02",
+      "fileCount": 8,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-24 18:25:14",
+      "fileCount": 8,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-24 18:50:18",
+      "fileCount": 8,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-24 19:15:33",
+      "fileCount": 8,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-24 19:40:47",
+      "fileCount": 8,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-27 18:38:19",
+      "fileCount": 10,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-27 18:56:02",
+      "fileCount": 10,
+      "syncType": "batch"
+    },
+    {
+      "timestamp": "2025-10-29 22:07:31",
+      "fileCount": 11,
+      "syncType": "batch"
+    }
+  ],
+  "lastSync": "2025-10-29 22:07:31",
+  "totalSyncs": 83
+}

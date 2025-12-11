@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VR Logger Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            margin: 50px auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .login-btn {
+            width: 100%;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #5568d3;
+        }
+
+        .login-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            background: #fee;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #10b981;
+            color: white;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .computers-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .computers-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .computer-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .computer-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .computer-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .computer-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .computer-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .logs-viewer {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+
+        .logs-viewer.active {
+            display: block;
+        }
+
+        .log-file-list {
+            margin-bottom: 30px;
+        }
+
+        .log-file-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .log-file-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .log-file-item.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .log-content-viewer {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            max-height: 600px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            line-height: 1.4;
+        }
+
+        .log-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8em;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .log-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .back-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-bottom: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #5568d3;
+        }
+
+        .refresh-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-left: 7px;
+            margin-bottom: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .refresh-btn:hover {
+            background: #059669;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2em;
+            color: #667eea;
+        }
+
+        .error {
+            background: #fee;
+            color: #c33;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Search Styles */
+        .search-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .search-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1em;
+            flex: 1;
+            min-width: 250px;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .search-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: #5568d3;
+        }
+
+        .clear-btn {
+            background: #6b7280;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s ease;
+        }
+
+        .clear-btn:hover {
+            background: #4b5563;
+        }
+
+        .search-results {
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .no-results {
+            color: #ef4444;
+            font-style: italic;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Syntax highlighting for log content */
+        .log-timestamp {
+            color: #569cd6;
+        }
+
+        .log-game {
+            color: #4ec9b0;
+        }
+
+        .log-separator {
+            color: #d4d4d4;
+        }
+
+        .log-header {
+            color: #ce9178;
+            font-weight: bold;
+        }
+
+        /* === ADD THIS TO YOUR EXISTING STYLES === */
+        .analytics-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .analytics-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .chart-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .timeframe-btn {
+            background: #f8f9fa;
+            border: 2px solid #e1e5e9;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .timeframe-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .timeframe-btn:hover {
+            border-color: #667eea;
+        }
+
+        .chart-container {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 20px;
+            height: 400px;
+            position: relative;
+        }
+
+        .chart-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-mini {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-mini-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-mini-label {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loginPage" class="login-container">
+        <div class="logo">🎮</div>
+        <h1>VR Logger Dashboard</h1>
+        <p class="subtitle">Enter password to access monitoring system</p>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="password">Access Password:</label>
+                <input type="password" id="password" class="form-input" placeholder="Enter access password" required>
+            </div>
+            <button type="submit" class="login-btn" id="loginButton">
+                🔐 Access Dashboard
+            </button>
+        </form>
+
+        <div id="errorMessage" class="error-message">
+            ❌ Invalid password. Please try again.
+        </div>
+    </div>
+
+    <div id="dashboardPage" class="hidden">
+        <div class="container">
+            <header>
+                <h1>🎮 VR Logger Dashboard</h1>
+                <div class="status" id="connectionStatus">● Connected</div>
+            </header>
+
+            <div id="statsSection">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>📊 Total Computers</h3>
+                        <div class="stat-value" id="totalComputers">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>📄 Total Log Files</h3>
+                        <div class="stat-value" id="totalLogs">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>💾 Total Size</h3>
+                        <div class="stat-value" id="totalSize">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>🔄 Total Syncs</h3>
+                        <div class="stat-value" id="totalSyncs">-</div>
+                    </div>
+                </div>
+
+                <div class="analytics-section">
+                    
+                    <h2>📈 Game Launch Analytics</h2>
+
+                    <div class="chart-controls">
+                        <button class="timeframe-btn active" onclick="changeTimeframe('7d')">7 Days</button>
+                        <button class="timeframe-btn" onclick="changeTimeframe('30d')">30 Days</button>
+                        <button class="timeframe-btn" onclick="changeTimeframe('90d')">3 Months</button>
+                        <button class="timeframe-btn" onclick="changeTimeframe('1y')">1 Year</button>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="analyticsChart"></canvas>
+                    </div>
+
+                    <div class="chart-stats">
+                        <div class="stat-mini">
+                            <div class="stat-mini-value" id="totalLaunches">0</div>
+                            <div class="stat-mini-label">Total Launches</div>
+                        </div>
+                        <div class="stat-mini">
+                            <div class="stat-mini-value" id="avgDaily">0</div>
+                            <div class="stat-mini-label">Avg Daily</div>
+                        </div>
+                        <div class="stat-mini">
+                            <div class="stat-mini-value" id="peakDaily">0</div>
+                            <div class="stat-mini-label">Peak Daily</div>
+                        </div>
+                        <div class="stat-mini">
+                            <div class="stat-mini-value" id="currentTrend">0%</div>
+                            <div class="stat-mini-label">Trend</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="computers-section">
+                    <h2>Connected Computers</h2>
+                    <button class="refresh-btn" onclick="loadData()">🔄 Refresh</button>
+                    <div class="computer-list" id="computerList">
+                        <div class="loading pulse">Loading computers...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="logs-viewer" id="logsViewer">
+                <button class="back-btn" onclick="showStats()">← Back to Dashboard</button>
+                <h2 id="viewerTitle">Computer Logs</h2>
+
+                <div class="log-file-list" id="logFileList">
+                    <!-- Search Section -->
+                    <div class="search-section" id="searchSection">
+                        <div class="search-controls">
+                            <input type="text" class="search-input" id="logSearchInput"
+                                placeholder="Search by date (YYYY-MM-DD) or keyword..."
+                                onkeypress="handleSearchKeypress(event)">
+                            <button class="search-btn" onclick="searchLogs()">🔍 Search</button>
+                            <button class="clear-btn" onclick="clearSearch()">🗑️ Clear</button>
+                        </div>
+                        <div class="search-results" id="searchResults">
+                            <!-- Search results will appear here -->
+                        </div>
+                    </div>
+
+                    <!-- Log Files Container -->
+                    <div id="logFilesContainer">
+                        <div class="loading pulse">Loading log files...</div>
+                    </div>
+                </div>
+
+                <div class="log-content-viewer" id="logContentViewer">
+                    <div class="empty-state">Select a log file to view its content</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    <script>
+        const CORRECT_PASSWORD = "vrlogger2024"; // Change this to your desired password
+
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            const loginButton = document.getElementById('loginButton');
+
+            loginButton.disabled = true;
+            loginButton.textContent = '🔐 Checking...';
+
+            // Simulate authentication check
+            setTimeout(() => {
+                if (password === CORRECT_PASSWORD) {
+                    // Successful login
+                    document.getElementById('loginPage').classList.add('hidden');
+                    document.getElementById('dashboardPage').classList.remove('hidden');
+                    initializeDashboard(); // Start your dashboard functions
+                } else {
+                    // Failed login
+                    errorMessage.style.display = 'block';
+                    loginButton.disabled = false;
+                    loginButton.textContent = '🔐 Access Dashboard';
+                    document.getElementById('password').value = '';
+                    document.getElementById('password').focus();
+                }
+            }, 1000);
+        });
+
+        function initializeDashboard() {
+            const API_BASE = window.location.origin;
+            let socket;
+            let currentComputerId = '';
+            let currentLogs = [];
+            let currentSearchTerm = '';
+            let filteredLogs = [];
+
+            // === REMOVE THIS WRONG PART ===
+            // document.addEventListener('DOMContentLoaded', () => {
+            // === REPLACE WITH DIRECT INITIALIZATION ===
+
+            connectSocket();
+            loadData();
+            setInterval(loadData, 30000); // Refresh every 30 seconds
+
+            // }); // REMOVE THIS CLOSING BRACKET
+
+            function connectSocket() {
+                socket = io(API_BASE);
+
+                socket.on('connect', () => {
+                    console.log('Socket connected');
+                    document.getElementById('connectionStatus').textContent = '● Connected';
+                    document.getElementById('connectionStatus').style.background = '#10b981';
+                });
+
+                socket.on('disconnect', () => {
+                    console.log('Socket disconnected');
+                    document.getElementById('connectionStatus').textContent = '● Disconnected';
+                    document.getElementById('connectionStatus').style.background = '#ef4444';
+                });
+
+                socket.on('newLogs', (data) => {
+                    console.log('New logs received:', data);
+                    loadData();
+                    // If we're currently viewing logs for this computer, refresh them
+                    if (currentComputerId === data.computerId) {
+                        viewLogs(currentComputerId);
+                    }
+                });
+            }
+
+            async function loadData() {
+                try {
+                    const response = await fetch(`${API_BASE}/api/stats`);
+                    const data = await response.json();
+
+                    updateStats(data.summary);
+                    updateComputers(data.computers);
+                } catch (error) {
+                    console.error('Error loading data:', error);
+                    showError('Failed to load data');
+                }
+            }
+
+            function updateStats(summary) {
+                document.getElementById('totalComputers').textContent = summary.totalComputers;
+                document.getElementById('totalLogs').textContent = summary.totalLogs;
+                document.getElementById('totalSize').textContent = formatBytes(summary.totalSize);
+                document.getElementById('totalSyncs').textContent = summary.totalSyncs;
+            }
+
+            function updateComputers(computers) {
+                const container = document.getElementById('computerList');
+
+                if (computers.length === 0) {
+                    container.innerHTML = '<div class="loading">No computers connected yet</div>';
+                    return;
+                }
+
+                container.innerHTML = computers.map(comp => `
+                <div class="computer-card" onclick="window.viewLogs('${comp.computerId}')">
+                    <div class="computer-name">
+                        💻 ${comp.computerId}
+                    </div>
+                    <div class="computer-info">
+                        <span>📄 ${comp.logFileCount} logs</span>
+                        <span>💾 ${formatBytes(comp.totalSize)}</span>
+                    </div>
+                    <div class="computer-info">
+                        <span>🔄 ${comp.totalSyncs} syncs</span>
+                        <span>${comp.lastSync ? '🕒 ' + formatDate(comp.lastSync) : '⏳ No sync yet'}</span>
+                    </div>
+                </div>
+            `).join('');
+            }
+
+            // Make functions globally available
+            window.viewLogs = async function (computerId) {
+                try {
+                    // Clear any existing search
+                    clearSearch();
+
+                    currentComputerId = computerId;
+                    const response = await fetch(`${API_BASE}/api/logs/${computerId}`);
+                    const data = await response.json();
+
+                    document.getElementById('statsSection').style.display = 'none';
+                    document.getElementById('logsViewer').classList.add('active');
+                    document.getElementById('viewerTitle').textContent = `Logs for ${computerId}`;
+
+                    currentLogs = data.logs;
+                    displayLogFiles(data.logs);
+
+                } catch (error) {
+                    console.error('Error viewing logs:', error);
+                    showError('Failed to load logs');
+                }
+            }
+
+            function displayLogFiles(logs) {
+                const container = document.getElementById('logFilesContainer');
+                const searchSection = document.getElementById('searchSection');
+
+                // Show search section when we have logs
+                if (logs && logs.length > 0) {
+                    searchSection.style.display = 'block';
+                } else {
+                    searchSection.style.display = 'none';
+                }
+
+                const logsToDisplay = currentSearchTerm ? filteredLogs : logs;
+
+                if (!logsToDisplay || logsToDisplay.length === 0) {
+                    if (currentSearchTerm) {
+                        container.innerHTML = '<div class="empty-state">No logs found matching your search</div>';
+                    } else {
+                        container.innerHTML = '<div class="empty-state">No log files found</div>';
+                    }
+                    document.getElementById('logContentViewer').innerHTML = '<div class="empty-state">No log files available</div>';
+                    return;
+                }
+
+                container.innerHTML = logsToDisplay.map((log, index) => {
+                    const originalIndex = currentLogs.findIndex(l => l.fileName === log.fileName);
+                    const displayIndex = originalIndex !== -1 ? originalIndex : index;
+
+                    // Highlight search term in preview
+                    let preview = log.preview;
+                    if (currentSearchTerm) {
+                        const regex = new RegExp(escapeRegex(currentSearchTerm), 'gi');
+                        preview = preview.replace(regex, match => `<span class="highlight">${match}</span>`);
+                    }
+
+                    let fileName = log.fileName;
+                    if (currentSearchTerm) {
+                        const regex = new RegExp(escapeRegex(currentSearchTerm), 'gi');
+                        fileName = fileName.replace(regex, match => `<span class="highlight">${match}</span>`);
+                    }
+
+                    return `
+                    <div class="log-file-item" onclick="window.viewLogContent(${displayIndex})" id="logFile-${displayIndex}">
+                        <div class="log-meta">
+                            <strong>${fileName}</strong>
+                            <span>${formatBytes(log.size)} • ${log.lineCount} lines</span>
+                        </div>
+                        <div class="log-meta">
+                            <span>Modified: ${formatDate(log.modified)}</span>
+                            <span>Preview: ${preview.split('\n')[0].substring(0, 50)}...</span>
+                        </div>
+                    </div>
+                `;
+                }).join('');
+
+                // Auto-select first log file if there are results
+                if (logsToDisplay.length > 0) {
+                    const firstOriginalIndex = currentLogs.findIndex(l => l.fileName === logsToDisplay[0].fileName);
+                    window.viewLogContent(firstOriginalIndex !== -1 ? firstOriginalIndex : 0);
+                }
+            }
+
+            window.viewLogContent = async function (logIndex) {
+                try {
+                    // Update active state
+                    document.querySelectorAll('.log-file-item').forEach(item => item.classList.remove('active'));
+                    document.getElementById(`logFile-${logIndex}`).classList.add('active');
+
+                    const log = currentLogs[logIndex];
+                    const response = await fetch(`${API_BASE}/api/logs/${currentComputerId}/${log.fileName}`);
+                    const logContent = await response.text();
+
+                    const formattedContent = formatLogContent(logContent);
+
+                    document.getElementById('logContentViewer').innerHTML = `
+                    <div class="log-actions">
+                        <button class="btn btn-primary" onclick="window.downloadLog('${log.fileName}')">📥 Download</button>
+                        <button class="btn btn-success" onclick="window.copyToClipboard('${escapeHtml(logContent)}')">📋 Copy</button>
+                    </div>
+                    <div style="margin-top: 15px;">${formattedContent}</div>
+                `;
+
+                } catch (error) {
+                    console.error('Error loading log content:', error);
+                    document.getElementById('logContentViewer').innerHTML = '<div class="error">Failed to load log content</div>';
+                }
+            }
+
+            // SEARCH FUNCTIONS
+            window.handleSearchKeypress = function (event) {
+                if (event.key === 'Enter') {
+                    searchLogs();
+                }
+            }
+
+            function searchLogs() {
+                const searchInput = document.getElementById('logSearchInput');
+                const searchTerm = searchInput.value.trim();
+                currentSearchTerm = searchTerm;
+
+                if (!searchTerm) {
+                    clearSearch();
+                    return;
+                }
+
+                const resultsContainer = document.getElementById('searchResults');
+
+                if (!currentLogs || currentLogs.length === 0) {
+                    resultsContainer.innerHTML = '<div class="no-results">No logs available to search</div>';
+                    return;
+                }
+
+                // Filter logs based on search term
+                filteredLogs = currentLogs.filter(log => {
+                    // Search in filename
+                    if (log.fileName.toLowerCase().includes(searchTerm.toLowerCase())) {
+                        return true;
+                    }
+
+                    // Search in preview content
+                    if (log.preview.toLowerCase().includes(searchTerm.toLowerCase())) {
+                        return true;
+                    }
+
+                    return false;
+                });
+
+                // Display search results
+                if (filteredLogs.length === 0) {
+                    resultsContainer.innerHTML = `<div class="no-results">No logs found for "${searchTerm}"</div>`;
+                    displayLogFiles(currentLogs);
+                } else {
+                    resultsContainer.innerHTML = `<div>Found ${filteredLogs.length} log(s) matching "<span class="highlight">${searchTerm}</span>"</div>`;
+                    displayLogFiles(filteredLogs);
+                }
+            }
+
+            function clearSearch() {
+                const searchInput = document.getElementById('logSearchInput');
+                const resultsContainer = document.getElementById('searchResults');
+
+                searchInput.value = '';
+                currentSearchTerm = '';
+                filteredLogs = [];
+                resultsContainer.innerHTML = '';
+
+                // Show all logs
+                if (currentLogs && currentLogs.length > 0) {
+                    displayLogFiles(currentLogs);
+                }
+            }
+
+            function escapeRegex(string) {
+                return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            }
+
+            function formatLogContent(content) {
+                // Simple syntax highlighting for log files
+                return content
+                    .split('\n')
+                    .map(line => {
+                        // Highlight timestamps
+                        line = line.replace(/(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})/g, '<span class="log-timestamp">$1</span>');
+
+                        // Highlight game names
+                        line = line.replace(/\| (.*)$/g, '<span class="log-separator">|</span> <span class="log-game">$1</span>');
+
+                        // Highlight headers
+                        if (line.includes('===') || line.includes('FPS ARENA')) {
+                            line = `<span class="log-header">${line}</span>`;
+                        }
+
+                        return line;
+                    })
+                    .join('<br>');
+            }
+
+            window.downloadLog = function (fileName) {
+                window.open(`${API_BASE}/api/logs/${currentComputerId}/${fileName}`, '_blank');
+            }
+
+            window.copyToClipboard = async function (text) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    alert('Log content copied to clipboard!');
+                } catch (err) {
+                    console.error('Failed to copy: ', err);
+                    alert('Failed to copy to clipboard');
+                }
+            }
+
+            window.showStats = function () {
+                document.getElementById('statsSection').style.display = 'block';
+                document.getElementById('logsViewer').classList.remove('active');
+                currentComputerId = '';
+                clearSearch();
+            }
+
+            function formatBytes(bytes) {
+                if (bytes === 0) return '0 B';
+                const k = 1024;
+                const sizes = ['B', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+            }
+
+            function formatDate(dateString) {
+                const date = new Date(dateString);
+                return date.toLocaleString();
+            }
+
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML.replace(/'/g, "\\'");
+            }
+
+            function showError(message) {
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'error';
+                errorDiv.textContent = message;
+                document.querySelector('.container').insertBefore(errorDiv, document.querySelector('.container').firstChild);
+                setTimeout(() => errorDiv.remove(), 5000);
+            }
+
+
+            // Chart variables
+            let analyticsChart;
+            let chartData = [];
+            let currentTimeframe = '7d';
+
+            // Initialize analytics chart
+            function initializeAnalyticsChart() {
+                const ctx = document.getElementById('analyticsChart').getContext('2d');
+
+                analyticsChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [{
+                            label: 'Game Launches',
+                            data: chartData,
+                            borderColor: '#667eea',
+                            backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4,
+                            pointBackgroundColor: '#667eea',
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            intersect: false,
+                            mode: 'index'
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                                titleColor: '#ffffff',
+                                bodyColor: '#ffffff',
+                                borderColor: '#667eea',
+                                borderWidth: 1,
+                                callbacks: {
+                                    label: function (context) {
+                                        return `Launches: ${context.parsed.y}`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                type: 'time',
+                                time: {
+                                    unit: 'day',
+                                    displayFormats: {
+                                        day: 'MMM dd'
+                                    }
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                ticks: {
+                                    color: '#ffffff'
+                                }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                ticks: {
+                                    color: '#ffffff',
+                                    precision: 0
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Change timeframe
+            window.changeTimeframe = function (timeframe) {
+                currentTimeframe = timeframe;
+
+                // Update active button
+                document.querySelectorAll('.timeframe-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+
+                // In a real implementation, you would fetch new data based on timeframe
+                // For now, we'll just update the chart with current data
+                updateChartData();
+            }
+
+            // Process log data for analytics
+            function processLogsForAnalytics(logs) {
+                const dailyCounts = {};
+
+                // Process all logs to count launches per day
+                logs.forEach(computer => {
+                    computer.logs.forEach(log => {
+                        // Extract date from filename (log_2025-10-14.txt)
+                        const dateMatch = log.fileName.match(/log_(\d{4}-\d{2}-\d{2})\.txt/);
+                        if (dateMatch) {
+                            const date = dateMatch[1];
+                            if (!dailyCounts[date]) {
+                                dailyCounts[date] = 0;
+                            }
+
+                            // Count lines in the log file (each line is a game launch)
+                            dailyCounts[date] += log.lineCount;
+                        }
+                    });
+                });
+
+                return dailyCounts;
+            }
+
+            // Update chart with analytics data
+            function updateChartData() {
+                // Get all computer data
+                fetch(`${API_BASE}/api/computers`)
+                    .then(response => response.json())
+                    .then(data => {
+                        const allLogs = [];
+
+                        // Fetch logs for each computer
+                        const fetchPromises = data.computers.map(computer =>
+                            fetch(`${API_BASE}/api/logs/${computer.computerId}`)
+                                .then(response => response.json())
+                        );
+
+                        Promise.all(fetchPromises)
+                            .then(computersData => {
+                                computersData.forEach(computerData => {
+                                    allLogs.push(computerData);
+                                });
+
+                                // Process the data
+                                const dailyCounts = processLogsForAnalytics(allLogs);
+
+                                // Convert to chart format
+                                chartData = Object.entries(dailyCounts)
+                                    .map(([date, count]) => ({
+                                        x: date,
+                                        y: count
+                                    }))
+                                    .sort((a, b) => new Date(a.x) - new Date(b.x));
+
+                                // Update chart
+                                if (analyticsChart) {
+                                    analyticsChart.data.datasets[0].data = chartData;
+                                    analyticsChart.update('none');
+                                } else {
+                                    initializeAnalyticsChart();
+                                }
+
+                                // Update statistics
+                                updateChartStats(chartData);
+                            })
+                            .catch(error => {
+                                console.error('Error fetching logs for analytics:', error);
+                            });
+                    })
+                    .catch(error => {
+                        console.error('Error fetching computers for analytics:', error);
+                    });
+            }
+
+            // Update chart statistics
+            function updateChartStats(data) {
+                if (data.length === 0) return;
+
+                const launches = data.map(item => item.y);
+                const totalLaunches = launches.reduce((sum, count) => sum + count, 0);
+                const avgDaily = Math.round(totalLaunches / data.length);
+                const peakDaily = Math.max(...launches);
+
+                // Calculate trend (last 7 days vs previous 7 days)
+                let trend = 0;
+                if (data.length >= 14) {
+                    const recent = data.slice(-7).reduce((sum, item) => sum + item.y, 0);
+                    const previous = data.slice(-14, -7).reduce((sum, item) => sum + item.y, 0);
+                    trend = previous > 0 ? Math.round(((recent - previous) / previous) * 100) : 100;
+                }
+
+                // Update DOM
+                document.getElementById('totalLaunches').textContent = totalLaunches.toLocaleString();
+                document.getElementById('avgDaily').textContent = avgDaily.toLocaleString();
+                document.getElementById('peakDaily').textContent = peakDaily.toLocaleString();
+
+                const trendElement = document.getElementById('currentTrend');
+                trendElement.textContent = `${trend > 0 ? '+' : ''}${trend}%`;
+                trendElement.style.color = trend >= 0 ? '#10b981' : '#ef4444';
+            }
+
+            initializeAnalyticsChart();
+            updateChartData();
+
+            setInterval(updateChartData, 200000);
+
+        }
+
+        // Focus password field on page load
+        document.getElementById('password').focus();
+    </script>
+</body>
+
+</html>
